@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Mercearia Central</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<div id="pixModal" class="pix-modal">
+    <div class="pix-box">
+        <h3>Pagamento via Pix</h3>
+        <p>Chave Pix:</p>
+        <strong>69 99306-8292</strong>
+
+        <p style="margin-top:10px">
+            Valor: R$ <span id="valorPix"></span>
+        </p>
+
+        <button onclick="confirmarPix()">Já paguei</button>
+    </div>
+</div>
+<body>
+
+<header>
+    <h1>Mercearia Central</h1>
+    <nav>
+        <a href="#produtos">Produtos</a>
+        <a href="#pedido">Pedido</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Tudo que você precisa, perto de você</h2>
+    <p>Preço justo, entrega rápida e qualidade</p>
+    <button onclick="irParaProdutos()">Ver Produtos</button>
+</section>
+
+<section id="produtos" class="produtos">
+    <input 
+        type="text" 
+        id="busca" 
+        placeholder="🔍 Buscar produto..."
+        onkeyup="buscarProduto()"
+        class="busca">
+    <h2>Produtos</h2>
+
+    <div class="grid">
+        <div class="produto">
+            <img src="imagens/arroz.jpg">
+            <h3>Arroz 5kg</h3>
+            <span>R$ 25,00</span>
+            <button onclick="adicionar('Arroz 5kg', 25)">Adicionar</button>
+        </div>
+
+        <div class="produto">
+            <img src="imagens/feijao.jpg">
+            <h3>Feijão</h3>
+            <span>R$ 8,00</span>
+            <button onclick="adicionar('Feijão', 8)">Adicionar</button>
+        </div>
+
+        <div class="produto">
+            <img src="imagens/acucar.jpg">
+            <h3>Açúcar</h3>
+            <span>R$ 6,00</span>
+            <button onclick="adicionar('Açúcar', 6)">Adicionar</button>
+        </div>
+
+        <div class="produto">
+            <img src="imagens/cafe.jpg">
+            <h3>Café</h3>
+            <span>R$ 15,00</span>
+            <button onclick="adicionar('Café', 15)">Adicionar</button>
+        </div>
+
+        <div class="produto">
+            <img src="imagens/leite.jpg">
+            <h3>Leite</h3>
+            <span>R$ 5,00</span>
+            <button onclick="adicionar('Leite', 5)">Adicionar</button>
+        </div>
+
+        <div class="produto">
+            <img src="imagens/oleo.jpg">
+            <h3>Óleo</h3>
+            <span>R$ 9,00</span>
+            <button onclick="adicionar('Óleo', 9)">Adicionar</button>
+        </div>
+
+        <div class="produto">
+            <img src="imagens/macarrao.jpg">
+            <h3>Macarrão</h3>
+            <span>R$ 4,50</span>
+            <button onclick="adicionar('Macarrão', 4.5)">Adicionar</button>
+        </div>
+    </div>
+</section>
+
+<section id="pedido" class="pedido">
+    <h2>Finalizar Pedido</h2>
+
+    <div id="lista" class="lista-carrinho"></div>
+
+    <p>Subtotal: R$ <span id="subtotal">0.00</span></p>
+    <p>Frete: R$ 20.00</p>
+    <p class="total">Total: R$ <span id="total">0.00</span></p>
+
+    <input type="text" id="endereco" placeholder="Digite seu endereço">
+
+    <select id="pagamento">
+        <option value="">Forma de pagamento</option>
+        <option>Pix</option>
+        <option>Cartão de Crédito</option>
+        <option>Cartão de Débito</option>
+        <option>Dinheiro</option>
+    </select>
+
+    <button class="finalizar" onclick="finalizarPedido()">Finalizar Compra</button>
+</section>
+
+<footer>
+    <p>📍 Mercearia Central - Sua cidade</p>
+    <p>📞 (69) 99999-9999</p>
+</footer>
+
+<script src="script.js"></script>
+
+<a 
+  href="https://wa.me/5569993068292"
+  class="whatsapp"
+  target="_blank">
+  💬
+</a>
+</body>
+</html>
